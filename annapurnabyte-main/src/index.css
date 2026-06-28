@@ -1,0 +1,135 @@
+/* 1. Import Modern Fonts from Google */
+
+@import url("https://fonts.googleapis.com/css2?family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* 2. Enable class-based dark mode for the Toggle Switch */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* --- Modern Typography Setup --- */
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui;
+  --font-heading: "Space Grotesk", "Outfit", sans-serif;
+
+  /* --- Brand Color Palette --- */
+  --color-himalaya-blue: #1e3a8a;
+  --color-himalaya-accent: #3b82f6;
+  --color-himalaya-light: #eff6ff;
+  --color-himalaya-dark: #0b1121;
+
+  /* --- Neutral Palette for Better Contrast --- */
+  --color-neutral-950: #020617;
+  --color-neutral-900: #0f172a;
+  --color-neutral-800: #1e293b;
+  --color-neutral-700: #334155;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-50: #f8fafc;
+
+  --spacing-128: 32rem;
+}
+
+/* 3. Global Base Styles */
+@layer base {
+  body {
+    @apply bg-white dark:bg-[#0B1121] text-neutral-900 dark:text-neutral-100;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings: Automatically use the architectural Space Grotesk font */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    @apply tracking-tight font-bold;
+  }
+}
+
+/* --- 4. Custom UI Elements --- */
+
+/* Modern Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-neutral-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-700);
+  border-radius: 10px;
+  border: 2px solid var(--color-neutral-900);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-himalaya-accent);
+}
+
+/* The "Nothing" Grainy Texture Overlay */
+.bg-noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* --- 5. Animations --- */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* --- 6. Lenis Smooth Scroll Support --- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+html {
+  /* This prevents the browser from trying to handle smooth scrolls during the initial load */
+  scroll-behavior: auto !important; 
+}

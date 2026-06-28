@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets
+.env
+
+# Uploaded files - resumes contain applicants' personal data and
+# should never be committed to git.
+uploads/
+
+# Alembic
+*.pyc

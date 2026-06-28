@@ -1,0 +1,26 @@
+# Defaults
+.DS_Store
+.vscode
+.idea
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build
+dist/
+build/
+
+# Secrets & Env
+.env
+.env.local
+# *.json
+!package.json
+!tsconfig.json
+!metadata.json
+!package-lock.json
+
+# Firebase
+.firebase/
+annapurna-byte-*.json
